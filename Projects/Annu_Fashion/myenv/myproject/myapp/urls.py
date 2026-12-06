@@ -21,10 +21,10 @@ from .import views
 from django.conf.urls.static import static
 
 urlpatterns = [
+   path('', views.index, name='home'),
    path('index/', views.index, name='index'),
    path('about/', views.about, name='about'),
-#  path('contact/', views.contact, name= 'contact'),
-
+#    path('contact/', views.contact, name= 'contact'),
    path('cpass/', views.cpass, name= 'cpass'),
    path('blog/', views.blog, name= 'blog'),
    path('signup/', views.signup, name= 'signup'),
@@ -33,8 +33,12 @@ urlpatterns = [
    path('fpass/', views.fpass, name= 'fpass'),
    path('otp/', views.otp, name= 'otp'),
    path('newpass/', views.newpass, name= 'newpass'),
-   path('cprofile/', views.cprofile, name= 'cprofile')
-   
+   path('cprofile/', views.cprofile, name= 'cprofile'),
+   path('shop/', views.shop, name= 'shop'),
+   path('cart/', views.cart, name= 'cart'),
+   path('checkout/', views.checkout, name= 'checkout'),
+   path('product-single/', views.product_single, name= 'product_single'),
+
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root= settings.MEDIA_ROOT)

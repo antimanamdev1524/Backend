@@ -43,51 +43,50 @@ def blog(request):
 
 def signup(request):
     if request.method == "POST":
-       try:
-          user = User.objects.get(email= request.POST['email'])
-          msg = "Email already exists!!"
-          return render(request, 'signup.html', {'msg':msg})
-       except:
-          if request.POST['password']== request.POST['cpassword']:
-             User.objects.create(
-                name= request.POST['name'],
-                email= request.POST['email'],
-                mobile= request.POST['mobile'],
-                password= request.POST['password'],
-                profile= request.FILES['profile']
-          )
-             msg = "signup successfully!!"
-             return render(request, 'login.html', {'msg': msg})
-            
-          else:
-            msg= "Password and confirm password does not match!!"
-            return render(request, 'signup.html', {'msg':msg})
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        mobile = request.POST.get('mobile', '').strip()
+        password = request.POST.get('password', '')
+        cpassword = request.POST.get('cpassword', '')
+        profile = request.FILES.get('profile')
 
-    else:
-        return render(request, 'signup.html')
+        if User.objects.filter(email=email).exists():
+            return render(request, 'signup.html', {'msg': "Email already exists!!"})
+
+        if password != cpassword:
+            return render(request, 'signup.html', {'msg': "Password and confirm password does not match!!"})
+
+        User.objects.create(
+            name=name,
+            email=email,
+            mobile=mobile,
+            password=password,
+            profile=profile if profile else ""
+        )
+        return render(request, 'login.html', {'msg': "signup successfully!!"})
+
+    return render(request, 'signup.html')
 
 
 def login(request):
-   if request.method== "POST":
-        
-        try:
-            user= User.objects.get(email= request.POST['email'])
-           
-            if user.password== request.POST['password']:
-               request.session['email']= user.email
-               request.session['profile']= user.profile.url
-               return redirect('index')
-            
-            else:
-                msg= 'Invalid Password'
-                return render(request, 'login.html', {'msg': msg})
-            
-        except:
-           msg= 'Invalid Email'
-           return render(request, 'login.html', {'msg': msg})
+    if request.method == "POST":
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
 
-   else:
-        return render(request, 'login.html') 
+        try:
+            user = User.objects.get(email=email)
+            if user.password == password:
+                request.session['email'] = user.email
+                request.session['name'] = user.name
+                if user.profile:
+                    request.session['profile'] = user.profile.url
+                return redirect('index')
+            else:
+                return render(request, 'login.html', {'msg': "Incorrect password!!"})
+        except User.DoesNotExist:
+            return render(request, 'login.html', {'msg': "Email does not exist!!"})
+
+    return render(request, 'login.html')
     
 
 def logout(request):
@@ -191,4 +190,14 @@ def cprofile(request):
     else:
         return render(request, 'cprofile.html', {'user':user})
 
+def shop(request):
+    return render(request, 'shop.html')
 
+def cart(request):
+    return render(request, 'cart.html')
+
+def checkout(request):
+    return render(request, 'checkout.html')
+
+def product_single(request):
+    return render(request, 'product-single.html')

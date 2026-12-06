@@ -6,7 +6,7 @@
 
 <html lang="en">
 <section>
-    <div class="container">
+        <div class="container">
             <div class = "row">
                 <div class="col-md-3 sidebar">
                     <div class="sidebar-box-2">
@@ -80,35 +80,115 @@
                     </div> 
                 </div>
 
+                {% comment %} <div class="col-md-8" id="buyer-main-content" style="margin-left: 2px; margin-top: 2px;">
+                    <div class= "row">
+                        <div id="sec-personal" class="buyer-section">
+                        <div class="card border-warning mb-3" style="max-width: 23rem; max-height:300px; margin-left: 10px;">
+                            <div class="card-header">Personal Information</div>
+                            <div class="card-body text-warning">
+                                <p> <b> Name: </b> {{user.first_name}} {{user.last_name}} </p>
+                                <p> <b> Mobile Number: </b> {{profile.mobile}}  </p>
+                                <p> <b> Email Id: </b> {{user.email}} </p>
+                                <p> <b> Address: </b> 
+                                    {% if address %}
+                                        {{address.apartment}}, {{address.street}}, 
+                                        {{address.city}}, {{address.district}}, 
+                                        {{address.state}}, {{address.country}}, {{address.pincode}}
+                                    {% else %}
+                                        Address not added yet
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        </div>
 
-                <div class="col-md-8" id="buyer-main-content" style="margin-left: 20px; margin-top: 2px;">     
-                <!-- By default Personal Information -->
-                <div id="sec-personal" class="buyer-section">
-                    <div class= "row" style="text-align: left;">
-                        <h4> <b><i>  PERSONAL INFORMATION </i></b> </h4>
+                        <div class="card border-warning mb-3" style="max-width: 100%; max-height: 300px; margin-left: 10px;">
+                            <div id="sec-personal" class="buyer-section">
+                                <div class="card-header">Account Details</div>
+                                <div class="card-body text-warning">
+                                    <p> <b> Account Holder: </b> {{bank_details.account_holder}} </p>
+                                    <p> <b> Account Number: </b> {{bank_details.account_number}}  </p>
+                                    <p> <b> IFSC Code: </b> {{bank_details.ifsc_code}} </p>
+                                    <p> <b> Bank: </b> {{bank_details.bank_name}} </p>
+                                    <p> <b> Branch: </b> {{bank_details.branch_name}}  </p>
+                                </div>
+                            </div>
+                            </div> 
+
+                        </div>
                     </div>
-                    <div class= "row" style="text-align: left; padding: 10px;">
-                        <span> <b> Name: </b> {{user.first_name}} {{user.last_name}} </span>
+                </div> {% endcomment %}
+                
+
+                {% comment %} <div class="col-md-8" id="buyer-main-content" style="margin-left: 20px; margin-top: 2px;">
+                        <div class="col-md-8" id="buyer-main-content" style="margin-left: 20px; margin-top: 2px;">     
+                        <!-- By default Personal Information -->
+                        <div id="sec-personal" class="buyer-section">
+                            <div class= "row" style="text-align: left;">
+                                <h4> <b><i>  PERSONAL INFORMATION </i></b> </h4>
+                            </div>
+                            <div class= "row" style="text-align: left; padding: 10px;">
+                                <span> <b> Name: </b> {{user.first_name}} {{user.last_name}} </span>
+                            </div>
+                            <div class= "row" style="text-align: left; padding: 10px;">
+                                <span> <b> Mobile Number: </b> {{profile.mobile}}  </span>
+                            </div>
+                            <div class= "row" style="text-align: left; padding: 10px;">
+                                <span> <b> Email Id: </b> {{user.email}} </span>
+                            </div>
+                            <div class= "row" style="text-align: left; padding: 10px;">
+                                <span> 
+                                    <b> Address: </b> 
+                                    {% if address %}
+                                        {{address.apartment}}, {{address.street}}, 
+                                        {{address.city}}, {{address.district}}, 
+                                        {{address.state}}, {{address.country}}, {{address.pincode}}
+                                    {% else %}
+                                        Address not added yet
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                </div> {% endcomment %}
+
+                <div class="col-md-8" id="buyer-main-content" style="margin-left: 0px; margin-top: 2px;">     
+                    <!-- By default Personal Information -->
+                    <div id="sec-personal" class="buyer-section">
+                        <div class="card border-dark mb-3" style="max-width: 50rem; max-height:300px; margin-left: 2px;">
+                            <div class="card-header">Personal Information</div>
+                            <div class= "row" style="text-align: left; padding: 2px;">
+                                <div class="card-body text-dark">
+                                    <p> <b> Name: </b> {{user.first_name}} {{user.last_name}} </p>
+                                    <p> <b> Mobile Number: </b> {{profile.mobile}}  </p>
+                                    <p> <b> Email Id: </b> {{user.email}} </p>
+                                    <p> <b> Address: </b>
+                                        {% if address %}
+                                            {{address.apartment}}, {{address.street}}, 
+                                            {{address.city}}, {{address.district}}, 
+                                            {{address.state}}, {{address.country}}, {{address.pincode}}
+                                        {% else %}
+                                            Address not added yet
+                                        {% endif %}
+                                    </p>
+                                </div>
+                        </div>
                     </div>
-                    <div class= "row" style="text-align: left; padding: 10px;">
-                        <span> <b> Mobile Number: </b> {{profile.mobile}}  </span>
+                    {% comment %} <div id="sec-bank" class="buyer-section">
+                        <div class="card border-dark mb-3" style="max-width: 50rem; max-height:300px; margin-left: 2px;">
+                            <div class="card-header">Personal Information</div>
+                            <div class= "row" style="text-align: left; padding: 2px;">
+                                <div class="card-body text-dark">
+                                    <p> <b> Bank Name: </b> {{bank.bank_name}}</p>
+                                    <p> <b> Account Holder: </b> {{bank.account_holder}} </p>
+                                    <p> <b> Account Number: </b> {{profile.mobile}}  </p>
+                                    <p> <b> IFSC Code: </b> {{user.email}} </p>
+                                    
+                                </div>
+                        </div>
                     </div>
-                    <div class= "row" style="text-align: left; padding: 10px;">
-                        <span> <b> Email Id: </b> {{user.email}} </span>
-                    </div>
-                    <div class= "row" style="text-align: left; padding: 10px;">
-                        <span> 
-                            <b> Address: </b> 
-                            {% if address %}
-                                {{address.apartment}}, {{address.street}}, 
-                                {{address.city}}, {{address.district}}, 
-                                {{address.state}}, {{address.country}}, {{address.pincode}}
-                            {% else %}
-                                Address not added yet
-                            {% endif %}
-                        </span>
-                    </div>
-                </div>
+                </div> {% endcomment %}
+
+                
 
                 <!-- update profile -->
                 <div id="sec-update-profile" class="buyer-section d-none">
@@ -340,7 +420,7 @@
                     </div>
                 </div>
             
-            <!-- Bank details -->
+                <!-- Bank details -->
                 <div id="sec-bank-details" class="buyer-section d-none">
                     <form action="{% url 'bank_account' %}" method="POST" class="billing-form">
                         {% csrf_token %}	
@@ -407,9 +487,8 @@
                 </div>
  
 
-            </div>
-        </div>     
-    </div>
+            </div>   
+        </div>
 </section>
 
 <script>
@@ -428,6 +507,7 @@ document.addEventListener("DOMContentLoaded", function () {
             sections.forEach(function (section) {
                 section.classList.add("d-none");
             });
+
 
             // Sirf target section ka d-none hatayein
             const activeSection = document.getElementById(targetId);
